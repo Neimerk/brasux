@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# 1. Forçar HTTPS (Resolve o "Não Seguro")
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. Permitir acessar páginas sem precisar digitar .html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ $1.html [L,QSA]
